@@ -16,8 +16,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan": {
       "get": {
         "operationId": "crypto_income_scan",
-        "summary": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
-        "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+        "summary": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification, liquidity, licensing, bond, KYC, and payout warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+        "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification, liquidity, licensing, bond, KYC, and payout warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
         "tags": [
           "crypto",
           "bounties",
@@ -784,8 +784,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse": {
       "get": {
         "operationId": "crypto_derivatives_pulse",
-        "summary": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
-        "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+        "summary": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+        "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
         "tags": [
           "crypto",
           "derivatives",
@@ -1217,6 +1217,136 @@
                     "interpretation": {
                       "type": "object",
                       "description": "Screening limitations and appropriate-use warning; a negative result is not clearance."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        }
+      }
+    },
+    "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/base-usdc-receipt-verify": {
+      "get": {
+        "operationId": "base_usdc_receipt_verify",
+        "summary": "GET with required hash=0x… Base transaction hash. Optional pay_to, min_amount_atomic, and min_confirmations verify exact payment criteria. Base USDC receipt verification for agents: independently checks canonical Base USDC Transfer events, recipient, amount, successful execution, chain ID, and confirmations using read-only public chain evidence.",
+        "description": "GET with required hash=0x… Base transaction hash. Optional pay_to, min_amount_atomic, and min_confirmations verify exact payment criteria. Base USDC receipt verification for agents: independently checks canonical Base USDC Transfer events, recipient, amount, successful execution, chain ID, and confirmations using read-only public chain evidence.",
+        "tags": [
+          "base",
+          "usdc",
+          "payment-verification",
+          "receipt",
+          "x402"
+        ],
+        "security": [],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Required 0x-prefixed 32-byte Base transaction hash."
+            },
+            "description": "Required 0x-prefixed 32-byte Base transaction hash."
+          },
+          {
+            "name": "pay_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional expected recipient EVM address; verification requires a canonical USDC Transfer to this address."
+            },
+            "description": "Optional expected recipient EVM address; verification requires a canonical USDC Transfer to this address."
+          },
+          {
+            "name": "min_amount_atomic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional integer minimum USDC atomic amount (6 decimals) sent to the expected recipient."
+            },
+            "description": "Optional integer minimum USDC atomic amount (6 decimals) sent to the expected recipient."
+          },
+          {
+            "name": "min_confirmations",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Optional confirmation count required for verification. Default 1."
+            },
+            "description": "Optional confirmation count required for verification. Default 1."
+          }
+        ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "hash": {
+              "type": "string",
+              "description": "Required 0x-prefixed 32-byte Base transaction hash."
+            },
+            "pay_to": {
+              "type": "string",
+              "description": "Optional expected recipient EVM address; verification requires a canonical USDC Transfer to this address."
+            },
+            "min_amount_atomic": {
+              "type": "string",
+              "description": "Optional integer minimum USDC atomic amount (6 decimals) sent to the expected recipient."
+            },
+            "min_confirmations": {
+              "type": "integer",
+              "description": "Optional confirmation count required for verification. Default 1."
+            }
+          },
+          "required": [
+            "hash"
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful paid response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verification": {
+                      "type": "object",
+                      "description": "payment_verified, execution, chain, recipient, amount, confirmation, and reasons-not-verified evidence."
+                    },
+                    "usdc_transfers": {
+                      "type": "array",
+                      "description": "Canonical Base USDC Transfer events parsed from the receipt with signed direction parties and atomic amounts."
+                    },
+                    "transaction": {
+                      "type": "object",
+                      "description": "Public transaction metadata when found."
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "description": "Public receipt status, block, confirmations, gas, and log metadata when found."
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "description": "Explicit scope and finality limitations."
                     }
                   }
                 }

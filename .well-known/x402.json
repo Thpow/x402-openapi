@@ -19,7 +19,7 @@
   "resources": [
     {
       "url": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan",
-      "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+      "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification, liquidity, licensing, bond, KYC, and payout warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
       "tags": [
         "crypto",
         "bounties",
@@ -33,7 +33,7 @@
           "amount": "10000",
           "maxAmountRequired": "10000",
           "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan",
-          "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+          "description": "GET; no required input. Optional source and include_excluded query filters are documented in OpenAPI. Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification, liquidity, licensing, bond, KYC, and payout warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
           "mimeType": "application/json",
           "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
           "maxTimeoutSeconds": 120,
@@ -475,7 +475,7 @@
     },
     {
       "url": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse",
-      "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+      "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
       "tags": [
         "crypto",
         "derivatives",
@@ -490,7 +490,7 @@
           "amount": "5000",
           "maxAmountRequired": "5000",
           "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse",
-          "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+          "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
           "mimeType": "application/json",
           "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
           "maxTimeoutSeconds": 120,
@@ -704,6 +704,60 @@
           "interpretation": {
             "type": "object",
             "description": "Screening limitations and appropriate-use warning; a negative result is not clearance."
+          }
+        }
+      }
+    },
+    {
+      "url": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/base-usdc-receipt-verify",
+      "description": "GET with required hash=0x… Base transaction hash. Optional pay_to, min_amount_atomic, and min_confirmations verify exact payment criteria. Base USDC receipt verification for agents: independently checks canonical Base USDC Transfer events, recipient, amount, successful execution, chain ID, and confirmations using read-only public chain evidence.",
+      "tags": [
+        "base",
+        "usdc",
+        "payment-verification",
+        "receipt",
+        "x402"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "maxAmountRequired": "5000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/base-usdc-receipt-verify",
+          "description": "GET with required hash=0x… Base transaction hash. Optional pay_to, min_amount_atomic, and min_confirmations verify exact payment criteria. Base USDC receipt verification for agents: independently checks canonical Base USDC Transfer events, recipient, amount, successful execution, chain ID, and confirmations using read-only public chain evidence.",
+          "mimeType": "application/json",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "verification": {
+            "type": "object",
+            "description": "payment_verified, execution, chain, recipient, amount, confirmation, and reasons-not-verified evidence."
+          },
+          "usdc_transfers": {
+            "type": "array",
+            "description": "Canonical Base USDC Transfer events parsed from the receipt with signed direction parties and atomic amounts."
+          },
+          "transaction": {
+            "type": "object",
+            "description": "Public transaction metadata when found."
+          },
+          "receipt": {
+            "type": "object",
+            "description": "Public receipt status, block, confirmations, gas, and log metadata when found."
+          },
+          "limitations": {
+            "type": "array",
+            "description": "Explicit scope and finality limitations."
           }
         }
       }
