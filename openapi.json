@@ -4,7 +4,10 @@
     "title": "WWV public intelligence x402 endpoints",
     "version": "0.1.0",
     "description": "Public-safe energy, logistics, crypto-derivatives, and crypto-income intelligence endpoints deployed through Bankr x402 Cloud.",
-    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base."
+    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base.",
+    "contact": {
+      "url": "https://github.com/Thpow/x402-openapi"
+    }
   },
   "servers": [
     {
