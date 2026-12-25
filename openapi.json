@@ -1178,7 +1178,20 @@
               "type": "boolean",
               "description": "Include up to 8 exact/potential matches per query. Default true; false returns compact match rows."
             }
-          }
+          },
+          "required": [],
+          "anyOf": [
+            {
+              "required": [
+                "query"
+              ]
+            },
+            {
+              "required": [
+                "queries"
+              ]
+            }
+          ]
         },
         "responses": {
           "200": {
