@@ -201,8 +201,8 @@
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "10000",
-          "maxAmountRequired": "10000",
+          "amount": "5000",
+          "maxAmountRequired": "5000",
           "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-fuel-mix-pulse",
           "description": "GET; no required input. Optional iso=ERCOT|CAISO|ELEXON-GB filters the JSON response. Electricity generation fuel-mix intelligence for power-market research, renewable-energy analysis, and grid-carbon screening: official ERCOT, CAISO, and Elexon public data normalized into MW output, renewable/fossil/storage/import shares, and coarse operating-state labels with required source attribution. MISO/NYISO are intentionally omitted.",
           "mimeType": "application/json",
@@ -258,8 +258,8 @@
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "20000",
-          "maxAmountRequired": "20000",
+          "amount": "10000",
+          "maxAmountRequired": "10000",
           "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-scarcity-pulse",
           "description": "GET; no required input. Optional iso=ERCOT|CAISO filters the JSON response. Electricity scarcity and grid-stress intelligence for power-market risk research, reserve-margin monitoring, and energy operations screening: official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps normalized into reserve, forecast-error, renewable-reduction, and ramp diagnostics with required source attribution. MISO is intentionally omitted.",
           "mimeType": "application/json",
@@ -552,8 +552,8 @@
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "10000",
-          "maxAmountRequired": "10000",
+          "amount": "5000",
+          "maxAmountRequired": "5000",
           "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/geospatial-incident-pulse",
           "description": "GET; no required input. Optional detail=false compacts the JSON response. Geospatial incident intelligence for risk monitoring, situational awareness, and public-safety research: global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events normalized into cross-source incident diagnostics.",
           "mimeType": "application/json",
