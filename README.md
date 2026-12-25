@@ -31,4 +31,12 @@ Stable raw URL:
 https://raw.githubusercontent.com/Thpow/x402-openapi/main/openapi.json
 ```
 
+Bazaar-style x402 resource manifest: [`.well-known/x402.json`](./.well-known/x402.json)
+
+```text
+https://raw.githubusercontent.com/Thpow/x402-openapi/main/.well-known/x402.json
+```
+
+The manifest repeats only public endpoint/payment metadata already visible in the live unpaid 402 challenges. It does not contain credentials or downstream payout configuration.
+
 Unpaid requests should return HTTP 402 with x402 v2 payment metadata. Agents should treat these as evidence endpoints, not financial/legal/compliance advice.

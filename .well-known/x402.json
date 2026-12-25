@@ -1,0 +1,705 @@
+{
+  "x402Version": 2,
+  "name": "Public Evidence Intelligence API",
+  "description": "Machine-readable public-data intelligence endpoints for agents: electricity/grid, weather risk, maritime/air logistics, geospatial incidents, crypto derivatives and crypto-income opportunity scans, plus an OFAC screening aid.",
+  "resources": [
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/air-cargo-hub-pulse",
+      "description": "Air cargo hub activity intelligence for aviation logistics, freight-capacity monitoring, and supply-chain research: live multi-hub activity across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "amount": "5000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/air-cargo-hub-pulse",
+          "description": "Air cargo hub activity intelligence for aviation logistics, freight-capacity monitoring, and supply-chain research: live multi-hub activity across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "complete, partial-source-coverage, or source-unavailable."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-hub aircraft and cargo-operator totals with aggregate operator counts."
+          },
+          "hubs": {
+            "type": "array",
+            "description": "Per-hub cargo-operator traffic, altitude/arrival-departure diagnostics, operators, aircraft types, and examples."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-hub source failures, if any."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "ODbL reuse position and produced-work attribution notice."
+          }
+        }
+      },
+      "tags": [
+        "logistics",
+        "aviation",
+        "cargo",
+        "supply-chain"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/bab-mandeb-chokepoint-pulse",
+      "description": "Bab el-Mandeb and Red Sea shipping risk intelligence for maritime logistics, energy-route monitoring, and supply-chain research: 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend in a structured Suez-route risk snapshot.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "20000",
+          "amount": "20000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/bab-mandeb-chokepoint-pulse",
+          "description": "Bab el-Mandeb and Red Sea shipping risk intelligence for maritime logistics, energy-route monitoring, and supply-chain research: 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend in a structured Suez-route risk snapshot.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "Screening state derived from observed traffic and week-over-week flow movement."
+          },
+          "flow_summary": {
+            "type": "object",
+            "description": "24h crossings, directional oil/gas flow, regional ship counts, and barrels per crossing."
+          },
+          "live_strait_traffic": {
+            "type": "object",
+            "description": "Live vessel count, stationary/slow count, categories, deadweight, and largest observed vessels."
+          },
+          "crossings_24h": {
+            "type": "object",
+            "description": "Detected directional crossings, categories, deadweight, gaps, and largest crossings."
+          },
+          "daily_flow_trend": {
+            "type": "object",
+            "description": "Recent daily oil/gas/crossing observations and week-over-week comparison."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "CC BY commercial-reuse position for traffic/flow-only upstream use."
+          }
+        }
+      },
+      "tags": [
+        "energy",
+        "shipping",
+        "red-sea",
+        "logistics"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse",
+      "description": "Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "20000",
+          "amount": "20000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse",
+          "description": "Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "Aggregate forced-flow screening state."
+          },
+          "liquidations": {
+            "type": "object",
+            "description": "24h and 6h long/short liquidation totals, exchange/coin breakdowns, and largest events."
+          },
+          "funding_spreads": {
+            "type": "object",
+            "description": "Cross-exchange perpetual funding spread observations with turnover, fees, payback, persistence, and execution-risk warning."
+          },
+          "open_interest_by_exchange": {
+            "type": "object",
+            "description": "Aggregate open-interest totals, exchange shares/changes, and top-coin concentration from Edge or Not CC BY 4.0 data."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "Commercial-reuse position and explanation for omitted restricted exchange feeds."
+          },
+          "attribution": {
+            "type": "string",
+            "description": "Required Edge or Not CC BY 4.0 credit and link."
+          }
+        }
+      },
+      "tags": [
+        "crypto",
+        "derivatives",
+        "funding",
+        "liquidations"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan",
+      "description": "Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan",
+          "description": "Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the underlying scan."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of returned opportunities."
+          },
+          "items": {
+            "type": "array",
+            "description": "Source-grouped opportunity rows with source-local native-unit score, reward, URL, competition and exclusion reasons."
+          },
+          "source_notes": {
+            "type": "array",
+            "description": "Source-specific caveats and verification/degradation notes."
+          }
+        }
+      },
+      "tags": [
+        "crypto",
+        "bounties",
+        "income",
+        "research"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/geospatial-incident-pulse",
+      "description": "Geospatial incident intelligence for risk monitoring, situational awareness, and public-safety research: global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events normalized into cross-source incident diagnostics.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/geospatial-incident-pulse",
+          "description": "Geospatial incident intelligence for risk monitoring, situational awareness, and public-safety research: global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events normalized into cross-source incident diagnostics.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "Coarse incident-attention state or source-coverage warning."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-source incident counts and availability summary."
+          },
+          "earthquakes": {
+            "type": "object",
+            "description": "Global USGS magnitude 4.5+ earthquake diagnostics for the past day (not US-only)."
+          },
+          "weather_alerts": {
+            "type": "object",
+            "description": "NOAA/NWS active U.S. alert counts, severity distribution, and high-priority examples."
+          },
+          "natural_events": {
+            "type": "object",
+            "description": "NASA EONET open natural-event counts and examples."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          }
+        }
+      },
+      "tags": [
+        "geospatial",
+        "incidents",
+        "weather",
+        "risk"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-fuel-mix-pulse",
+      "description": "Electricity generation fuel-mix intelligence for power-market research, renewable-energy analysis, and grid-carbon screening: official ERCOT, CAISO, and Elexon public data normalized into MW output, renewable/fossil/storage/import shares, and coarse operating-state labels with required source attribution. MISO/NYISO are intentionally omitted.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-fuel-mix-pulse",
+          "description": "Electricity generation fuel-mix intelligence for power-market research, renewable-energy analysis, and grid-carbon screening: official ERCOT, CAISO, and Elexon public data normalized into MW output, renewable/fossil/storage/import shares, and coarse operating-state labels with required source attribution. MISO/NYISO are intentionally omitted.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of markets returned."
+          },
+          "markets": {
+            "type": "array",
+            "description": "Normalized fuel-mix rows with MW by original fuel and class-level renewable/fossil/storage/import aggregates."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-market renewable/fossil/storage operating-state summary."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "Commercial-reuse position and required CAISO/Elexon attribution."
+          }
+        }
+      },
+      "tags": [
+        "energy",
+        "power",
+        "generation",
+        "electricity"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-scarcity-pulse",
+      "description": "Electricity scarcity and grid-stress intelligence for power-market risk research, reserve-margin monitoring, and energy operations screening: official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps normalized into reserve, forecast-error, renewable-reduction, and ramp diagnostics with required source attribution. MISO is intentionally omitted.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "20000",
+          "amount": "20000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-scarcity-pulse",
+          "description": "Electricity scarcity and grid-stress intelligence for power-market risk research, reserve-margin monitoring, and energy operations screening: official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps normalized into reserve, forecast-error, renewable-reduction, and ramp diagnostics with required source attribution. MISO is intentionally omitted.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of markets returned."
+          },
+          "markets": {
+            "type": "array",
+            "description": "ISO rows with reserve margins, demand, capacity, forecast errors, renewable demand reduction, and ramp diagnostics."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-market tightness and ramp summary."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "Commercial-reuse position and required CAISO attribution."
+          }
+        }
+      },
+      "tags": [
+        "energy",
+        "power",
+        "grid",
+        "scarcity"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-weather-risk-pulse",
+      "description": "Grid weather-risk intelligence for energy operations, power-market research, and weather-driven grid screening: NOAA/NWS active weather alerts mapped into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-weather-risk-pulse",
+          "description": "Grid weather-risk intelligence for energy operations, power-market research, and weather-driven grid screening: NOAA/NWS active weather alerts mapped into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "Coarse severe-weather or key-hazard state."
+          },
+          "overview": {
+            "type": "object",
+            "description": "National alert totals and highest-risk approximate grid region."
+          },
+          "regions": {
+            "type": "object",
+            "description": "Per-grid-region alert counts, hazard distribution, risk score/level, and alert examples."
+          },
+          "interpretation": {
+            "type": "object",
+            "description": "Meaning, appropriate use, and legal-upstream notes."
+          }
+        }
+      },
+      "tags": [
+        "weather",
+        "energy",
+        "grid",
+        "risk",
+        "noaa"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/hormuz-chokepoint-pulse",
+      "description": "Strait of Hormuz shipping and energy-chokepoint risk intelligence for maritime logistics, oil-flow monitoring, and supply-chain research: 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation in a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "20000",
+          "amount": "20000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/hormuz-chokepoint-pulse",
+          "description": "Strait of Hormuz shipping and energy-chokepoint risk intelligence for maritime logistics, oil-flow monitoring, and supply-chain research: 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation in a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "state": {
+            "type": "string",
+            "description": "Coarse observed-flow screening state, or partial-source-coverage warning."
+          },
+          "flow_summary": {
+            "type": "object",
+            "description": "24-hour crossings, vessel counts, oil-export barrels, and path distribution."
+          },
+          "live_strait_traffic": {
+            "type": "object",
+            "description": "Current in-strait vessel count, speed, category, and largest-vessel summary."
+          },
+          "crossings_24h": {
+            "type": "object",
+            "description": "Direction, vessel-category, tonnage, path, and largest-crossing analytics."
+          },
+          "bypass_mitigation": {
+            "type": "object",
+            "description": "Fujairah terminal/STS bypass flow, utilization versus prewar capacity, replacement share of prewar strait flow, and reported Yanbu alternative exports."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "CC BY reuse position and explanation for omitted non-commercial sanctions matching."
+          }
+        }
+      },
+      "tags": [
+        "energy",
+        "shipping",
+        "hormuz",
+        "logistics"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/ofac-sanctions-screen",
+      "description": "OFAC sanctions-screening aid for crypto wallets, compliance review, and sanctions-risk research: official OFAC SDN plus consolidated non-SDN exact-match screening for wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/ofac-sanctions-screen",
+          "description": "OFAC sanctions-screening aid for crypto wallets, compliance review, and sanctions-risk research: official OFAC SDN plus consolidated non-SDN exact-match screening for wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the screen."
+          },
+          "state": {
+            "type": "string",
+            "description": "exact-matches-found, potential-name-matches-found, or no-exact-matches-in-current-ofac-sdn-consolidated-snapshot."
+          },
+          "overview": {
+            "type": "object",
+            "description": "OFAC publication metadata, query counts, and parsed SDN coverage."
+          },
+          "results": {
+            "type": "array",
+            "description": "Per-query exact wallet/name matches and limited token-overlap name candidates."
+          },
+          "interpretation": {
+            "type": "object",
+            "description": "Screening limitations and appropriate-use warning; a negative result is not clearance."
+          }
+        }
+      },
+      "tags": [
+        "sanctions",
+        "compliance",
+        "ofac",
+        "wallet",
+        "screening"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/power-market-pulse",
+      "description": "Wholesale power-market intelligence for electricity market research, grid analytics, congestion monitoring, and energy-risk screening: official ERCOT, CAISO, and Elexon public market data in structured hub-price, congestion, imbalance, and scarcity diagnostics with required source attribution. MISO/SPP/NYISO are intentionally omitted.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "amount": "10000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/power-market-pulse",
+          "description": "Wholesale power-market intelligence for electricity market research, grid analytics, congestion monitoring, and energy-risk screening: official ERCOT, CAISO, and Elexon public market data in structured hub-price, congestion, imbalance, and scarcity diagnostics with required source attribution. MISO/SPP/NYISO are intentionally omitted.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of markets returned."
+          },
+          "markets": {
+            "type": "array",
+            "description": "Structured market rows with hub prices, spread, congestion/loss/energy components, and state labels."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-market availability and stress summary."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          },
+          "licensing": {
+            "type": "object",
+            "description": "Commercial-reuse position and required CAISO/Elexon attribution."
+          }
+        }
+      },
+      "tags": [
+        "energy",
+        "power",
+        "markets",
+        "electricity"
+      ]
+    },
+    {
+      "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/us-port-logistics-pulse",
+      "description": "US container-port congestion intelligence for logistics, shipping, import planning, and supply-chain risk research: machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "amount": "5000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/us-port-logistics-pulse",
+          "description": "US container-port congestion intelligence for logistics, shipping, import planning, and supply-chain risk research: machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
+          "mimeType": "",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "number",
+            "description": "Unix timestamp of the scan."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of ports returned."
+          },
+          "ports": {
+            "type": "array",
+            "description": "Port rows with stage-level congestion records, queue trend, attribution, and upstream dates."
+          },
+          "overview": {
+            "type": "object",
+            "description": "Cross-port availability, elevated queues, and total observed vessels awaiting berth."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Per-source fetch or parse failures, if any."
+          }
+        }
+      },
+      "tags": [
+        "logistics",
+        "shipping",
+        "ports",
+        "supply-chain"
+      ]
+    }
+  ]
+}
