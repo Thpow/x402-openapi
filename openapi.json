@@ -1475,6 +1475,103 @@
           }
         }
       }
+    },
+    "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/tech-surface-scan": {
+      "get": {
+        "operationId": "tech_surface_scan",
+        "summary": "GET or POST with required url. Passive public website technology-surface scan for agents: one robots-aware bounded root-document fetch normalized to HTTPS, with CMS/framework/library, analytics, consent, payment, chat/booking, CDN/hosting/server fingerprints, evidence and confidence, security-header presence/missing checks, external asset origins, and forms inventory. No rendering, crawling, login, subresource retrieval, protection bypass, private-network targets, or vulnerability exploitation.",
+        "description": "GET or POST with required url. Passive public website technology-surface scan for agents: one robots-aware bounded root-document fetch normalized to HTTPS, with CMS/framework/library, analytics, consent, payment, chat/booking, CDN/hosting/server fingerprints, evidence and confidence, security-header presence/missing checks, external asset origins, and forms inventory. No rendering, crawling, login, subresource retrieval, protection bypass, private-network targets, or vulnerability exploitation.",
+        "tags": [
+          "web-intelligence",
+          "technology-detection",
+          "security-headers",
+          "agent-research"
+        ],
+        "security": [],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Public HTTP(S) URL or hostname. Paths/queries are normalized to the HTTPS root; credentialed, nonstandard-port, private, loopback, reserved, and local targets are rejected."
+            },
+            "description": "Public HTTP(S) URL or hostname. Paths/queries are normalized to the HTTPS root; credentialed, nonstandard-port, private, loopback, reserved, and local targets are rejected."
+          }
+        ],
+        "x-input-schema": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public HTTP(S) URL or hostname. Paths/queries are normalized to the HTTPS root; credentialed, nonstandard-port, private, loopback, reserved, and local targets are rejected."
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful paid response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "generated_at": {
+                      "type": "string"
+                    },
+                    "final_url": {
+                      "type": "string"
+                    },
+                    "http_status": {
+                      "type": "integer"
+                    },
+                    "blocked_by_robots": {
+                      "type": "boolean"
+                    },
+                    "technologies": {
+                      "type": "array"
+                    },
+                    "security_headers": {
+                      "type": "object"
+                    },
+                    "external_asset_origins": {
+                      "type": "array"
+                    },
+                    "forms_inventory": {
+                      "type": "object"
+                    },
+                    "limitations": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        }
+      }
     }
   }
 }

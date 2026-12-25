@@ -825,6 +825,69 @@
           }
         }
       }
+    },
+    {
+      "url": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/tech-surface-scan",
+      "description": "GET or POST with required url. Passive public website technology-surface scan for agents: one robots-aware bounded root-document fetch normalized to HTTPS, with CMS/framework/library, analytics, consent, payment, chat/booking, CDN/hosting/server fingerprints, evidence and confidence, security-header presence/missing checks, external asset origins, and forms inventory. No rendering, crawling, login, subresource retrieval, protection bypass, private-network targets, or vulnerability exploitation.",
+      "tags": [
+        "web-intelligence",
+        "technology-detection",
+        "security-headers",
+        "agent-research"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "maxAmountRequired": "5000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/tech-surface-scan",
+          "description": "GET or POST with required url. Passive public website technology-surface scan for agents: one robots-aware bounded root-document fetch normalized to HTTPS, with CMS/framework/library, analytics, consent, payment, chat/booking, CDN/hosting/server fingerprints, evidence and confidence, security-header presence/missing checks, external asset origins, and forms inventory. No rendering, crawling, login, subresource retrieval, protection bypass, private-network targets, or vulnerability exploitation.",
+          "mimeType": "application/json",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "http_status": {
+            "type": "integer"
+          },
+          "blocked_by_robots": {
+            "type": "boolean"
+          },
+          "technologies": {
+            "type": "array"
+          },
+          "security_headers": {
+            "type": "object"
+          },
+          "external_asset_origins": {
+            "type": "array"
+          },
+          "forms_inventory": {
+            "type": "object"
+          },
+          "limitations": {
+            "type": "array"
+          }
+        }
+      }
     }
   ]
 }
