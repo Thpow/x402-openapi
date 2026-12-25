@@ -4,7 +4,10 @@
     "title": "WWV public intelligence x402 endpoints",
     "version": "0.1.0",
     "description": "Public-safe energy, logistics, crypto-derivatives, and crypto-income intelligence endpoints deployed through Bankr x402 Cloud.",
-    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base."
+    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base.",
+    "contact": {
+      "url": "https://github.com/Thpow/x402-openapi"
+    }
   },
   "servers": [
     {
@@ -1175,20 +1178,7 @@
               "type": "boolean",
               "description": "Include up to 8 exact/potential matches per query. Default true; false returns compact match rows."
             }
-          },
-          "required": [],
-          "anyOf": [
-            {
-              "required": [
-                "query"
-              ]
-            },
-            {
-              "required": [
-                "queries"
-              ]
-            }
-          ]
+          }
         },
         "responses": {
           "200": {
@@ -1347,6 +1337,133 @@
                     "limitations": {
                       "type": "array",
                       "description": "Explicit scope and finality limitations."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        }
+      }
+    },
+    "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/weather-forecast-brief": {
+      "get": {
+        "operationId": "weather_forecast_brief",
+        "summary": "GET with required lat and lon decimal coordinates. Optional hours=1..48 controls forecast length, default 24. Machine-readable point weather forecast for agents: MET Norway hourly forecast, UTC daily aggregates, precipitation/wind/temperature operational flags, and NOAA/NWS point alerts where applicable, with attribution and explicit limitations.",
+        "description": "GET with required lat and lon decimal coordinates. Optional hours=1..48 controls forecast length, default 24. Machine-readable point weather forecast for agents: MET Norway hourly forecast, UTC daily aggregates, precipitation/wind/temperature operational flags, and NOAA/NWS point alerts where applicable, with attribution and explicit limitations.",
+        "tags": [
+          "weather",
+          "forecast",
+          "alerts",
+          "agents",
+          "met-noaa"
+        ],
+        "security": [],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Required latitude in decimal degrees, -90 to 90."
+            },
+            "description": "Required latitude in decimal degrees, -90 to 90."
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Required longitude in decimal degrees, -180 to 180."
+            },
+            "description": "Required longitude in decimal degrees, -180 to 180."
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Optional forecast length in hours, 1 through 48. Default 24."
+            },
+            "description": "Optional forecast length in hours, 1 through 48. Default 24."
+          }
+        ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "string",
+              "description": "Required latitude in decimal degrees, -90 to 90."
+            },
+            "lon": {
+              "type": "string",
+              "description": "Required longitude in decimal degrees, -180 to 180."
+            },
+            "hours": {
+              "type": "integer",
+              "description": "Optional forecast length in hours, 1 through 48. Default 24."
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful paid response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "generated_at": {
+                      "type": "number"
+                    },
+                    "location": {
+                      "type": "object"
+                    },
+                    "operational_summary": {
+                      "type": "object"
+                    },
+                    "current_estimate": {
+                      "type": "object"
+                    },
+                    "hourly": {
+                      "type": "array"
+                    },
+                    "daily_utc": {
+                      "type": "array"
+                    },
+                    "active_point_alerts": {
+                      "type": "array"
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "limitations": {
+                      "type": "array"
                     }
                   }
                 }

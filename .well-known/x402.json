@@ -761,6 +761,70 @@
           }
         }
       }
+    },
+    {
+      "url": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/weather-forecast-brief",
+      "description": "GET with required lat and lon decimal coordinates. Optional hours=1..48 controls forecast length, default 24. Machine-readable point weather forecast for agents: MET Norway hourly forecast, UTC daily aggregates, precipitation/wind/temperature operational flags, and NOAA/NWS point alerts where applicable, with attribution and explicit limitations.",
+      "tags": [
+        "weather",
+        "forecast",
+        "alerts",
+        "agents",
+        "met-noaa"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "maxAmountRequired": "2000",
+          "resource": "https://x402.bankr.bot/0x5054cdba62bab753eb1de70d03ed82ba8d334437/weather-forecast-brief",
+          "description": "GET with required lat and lon decimal coordinates. Optional hours=1..48 controls forecast length, default 24. Machine-readable point weather forecast for agents: MET Norway hourly forecast, UTC daily aggregates, precipitation/wind/temperature operational flags, and NOAA/NWS point alerts where applicable, with attribution and explicit limitations.",
+          "mimeType": "application/json",
+          "payTo": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
+          "maxTimeoutSeconds": 120,
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "number"
+          },
+          "location": {
+            "type": "object"
+          },
+          "operational_summary": {
+            "type": "object"
+          },
+          "current_estimate": {
+            "type": "object"
+          },
+          "hourly": {
+            "type": "array"
+          },
+          "daily_utc": {
+            "type": "array"
+          },
+          "active_point_alerts": {
+            "type": "array"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "array"
+          }
+        }
+      }
     }
   ]
 }
