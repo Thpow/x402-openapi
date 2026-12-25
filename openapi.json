@@ -4,10 +4,7 @@
     "title": "WWV public intelligence x402 endpoints",
     "version": "0.1.0",
     "description": "Public-safe energy, logistics, crypto-derivatives, and crypto-income intelligence endpoints deployed through Bankr x402 Cloud.",
-    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base.",
-    "contact": {
-      "url": "https://github.com/Thpow/x402-openapi"
-    }
+    "x-guidance": "Each GET endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base."
   },
   "servers": [
     {
@@ -68,6 +65,25 @@
             "description": "Include rows excluded by safety/competition gates. Default false."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "description": "Optional source filter.",
+              "enum": [
+                "lightning-bounties",
+                "devloot",
+                "basedagents",
+                "devpool"
+              ]
+            },
+            "include_excluded": {
+              "type": "boolean",
+              "description": "Include rows excluded by safety/competition gates. Default false."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -144,6 +160,20 @@
             "description": "Optional ISO/market filter."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "iso": {
+              "type": "string",
+              "description": "Optional ISO/market filter.",
+              "enum": [
+                "ERCOT",
+                "CAISO",
+                "ELEXON-GB"
+              ]
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -223,6 +253,15 @@
             "description": "Include largest vessel/crossing details. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": "boolean",
+              "description": "Include largest vessel/crossing details. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -315,6 +354,20 @@
             "description": "Optional ISO/market filter."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "iso": {
+              "type": "string",
+              "description": "Optional ISO/market filter.",
+              "enum": [
+                "ERCOT",
+                "CAISO",
+                "ELEXON-GB"
+              ]
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -398,6 +451,19 @@
             "description": "Optional ISO/market filter."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "iso": {
+              "type": "string",
+              "description": "Optional ISO/market filter.",
+              "enum": [
+                "ERCOT",
+                "CAISO"
+              ]
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -482,6 +548,20 @@
             "description": "Optional port slug filter."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "port": {
+              "type": "string",
+              "description": "Optional port slug filter.",
+              "enum": [
+                "la-long-beach",
+                "new-york-new-jersey",
+                "savannah"
+              ]
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -557,6 +637,15 @@
             "description": "Include largest vessel and crossing detail. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": "boolean",
+              "description": "Include largest vessel and crossing detail. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -640,6 +729,15 @@
             "description": "Include closest cargo-aircraft examples per hub. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": "boolean",
+              "description": "Include closest cargo-aircraft examples per hub. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -719,6 +817,15 @@
             "description": "Include largest liquidation and widest-spread detail. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": "boolean",
+              "description": "Include largest liquidation and widest-spread detail. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -802,6 +909,15 @@
             "description": "Include strongest earthquakes, high-priority weather-alert examples, and notable natural events. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": "boolean",
+              "description": "Include strongest earthquakes, high-priority weather-alert examples, and notable natural events. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -906,6 +1022,29 @@
             "description": "Include top alert examples per region. Default true; set false for compact response."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "region": {
+              "type": "string",
+              "description": "Optional grid-region filter. Default ALL.",
+              "enum": [
+                "ALL",
+                "ERCOT",
+                "CAISO",
+                "MISO",
+                "PJM",
+                "NYISO",
+                "ISONE",
+                "SPP"
+              ]
+            },
+            "detail": {
+              "type": "boolean",
+              "description": "Include top alert examples per region. Default true; set false for compact response."
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
@@ -1002,6 +1141,36 @@
             "description": "Include up to 8 exact/potential matches per query. Default true; false returns compact match rows."
           }
         ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "One wallet address or person/entity name to screen."
+            },
+            "queries": {
+              "type": "string",
+              "description": "Optional comma-separated batch of up to 10 wallet addresses or names; overrides query."
+            },
+            "detail": {
+              "type": "boolean",
+              "description": "Include up to 8 exact/potential matches per query. Default true; false returns compact match rows."
+            }
+          },
+          "required": [],
+          "anyOf": [
+            {
+              "required": [
+                "query"
+              ]
+            },
+            {
+              "required": [
+                "queries"
+              ]
+            }
+          ]
+        },
         "responses": {
           "200": {
             "description": "Successful paid response",
