@@ -1,7 +1,7 @@
 {
   "x402Version": 2,
   "name": "WWV Public-Safe Intelligence",
-  "description": "Machine-payable public-data intelligence endpoints for agents: electricity/grid, weather risk, maritime/air logistics, geospatial incidents, crypto derivatives and crypto-income opportunity scans, plus an OFAC screening aid.",
+  "description": "Machine-payable public-data intelligence endpoints for agents: point weather, electricity/grid, maritime/air logistics, geospatial incidents, compliance screening, payment verification, crypto derivatives, and crypto-income opportunity scans.",
   "homepage": "https://github.com/Thpow/x402-openapi",
   "pay_to": "0x8AEE621035D93Deb3C0C1177fac252dC2dd501a0",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
