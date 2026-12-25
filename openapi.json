@@ -784,8 +784,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse": {
       "get": {
         "operationId": "crypto_derivatives_pulse",
-        "summary": "GET; no required input. Optional detail=false compacts the JSON response. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
-        "description": "GET; no required input. Optional detail=false compacts the JSON response. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+        "summary": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+        "description": "GET; no required input. Optional detail=false compacts the JSON response and optional coin=BTC/ETH/etc selects asset-specific rows. Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
         "tags": [
           "crypto",
           "derivatives",
@@ -798,7 +798,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.02"
+            "amount": "0.005"
           },
           "protocols": [
             {
