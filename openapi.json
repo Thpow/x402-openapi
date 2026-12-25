@@ -19,8 +19,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-income-scan": {
       "get": {
         "operationId": "crypto_income_scan",
-        "summary": "Evidence-gated cross-market scan of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units are not cross-currency comparable; no BTC/USD conversion is exposed.",
-        "description": "Evidence-gated cross-market scan of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units are not cross-currency comparable; no BTC/USD conversion is exposed.",
+        "summary": "Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
+        "description": "Crypto income opportunity scan for agents and developers: evidence-gated cross-market review of crypto-paid software bounties and machine-work opportunities, with competition, staleness, eligibility, verification-degradation, liquidity, licensing, bond, KYC, and payout-contingency warnings. Rows are grouped by source because native reward units differ; no Coinbase market data or fiat conversion is used.",
         "tags": [
           "crypto",
           "bounties",
@@ -106,8 +106,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/power-market-pulse": {
       "get": {
         "operationId": "power_market_pulse",
-        "summary": "Commercial-reuse-limited power-market pulse combining official ERCOT, CAISO, and Elexon public market data into structured hub-price, congestion, imbalance, and scarcity diagnostics with required attribution. MISO/SPP/NYISO are intentionally omitted pending licensing review.",
-        "description": "Commercial-reuse-limited power-market pulse combining official ERCOT, CAISO, and Elexon public market data into structured hub-price, congestion, imbalance, and scarcity diagnostics with required attribution. MISO/SPP/NYISO are intentionally omitted pending licensing review.",
+        "summary": "Wholesale power-market intelligence for electricity market research, grid analytics, congestion monitoring, and energy-risk screening: official ERCOT, CAISO, and Elexon public market data in structured hub-price, congestion, imbalance, and scarcity diagnostics with required source attribution. MISO/SPP/NYISO are intentionally omitted.",
+        "description": "Wholesale power-market intelligence for electricity market research, grid analytics, congestion monitoring, and energy-risk screening: official ERCOT, CAISO, and Elexon public market data in structured hub-price, congestion, imbalance, and scarcity diagnostics with required source attribution. MISO/SPP/NYISO are intentionally omitted.",
         "tags": [
           "energy",
           "power",
@@ -190,8 +190,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/hormuz-chokepoint-pulse": {
       "get": {
         "operationId": "hormuz_chokepoint_pulse",
-        "summary": "Strait of Hormuz energy-chokepoint pulse combining 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation into a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted because the upstream methodology identifies that component as non-commercial OpenSanctions-derived data.",
-        "description": "Strait of Hormuz energy-chokepoint pulse combining 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation into a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted because the upstream methodology identifies that component as non-commercial OpenSanctions-derived data.",
+        "summary": "Strait of Hormuz shipping and energy-chokepoint risk intelligence for maritime logistics, oil-flow monitoring, and supply-chain research: 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation in a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted.",
+        "description": "Strait of Hormuz shipping and energy-chokepoint risk intelligence for maritime logistics, oil-flow monitoring, and supply-chain research: 24h oil-flow estimates, inbound/outbound vessel crossings, live in-strait traffic, transit-path distribution, and Fujairah/STS bypass mitigation in a structured risk snapshot. Sanctioned-vessel matching is intentionally omitted.",
         "tags": [
           "energy",
           "shipping",
@@ -277,8 +277,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-fuel-mix-pulse": {
       "get": {
         "operationId": "grid_fuel_mix_pulse",
-        "summary": "Commercial-reuse-limited generation fuel-mix pulse combining official ERCOT, CAISO, and Elexon public data into normalized MW output, renewable/fossil/storage/import shares, and coarse operating-state labels. MISO/NYISO are intentionally omitted pending licensing review.",
-        "description": "Commercial-reuse-limited generation fuel-mix pulse combining official ERCOT, CAISO, and Elexon public data into normalized MW output, renewable/fossil/storage/import shares, and coarse operating-state labels. MISO/NYISO are intentionally omitted pending licensing review.",
+        "summary": "Electricity generation fuel-mix intelligence for power-market research, renewable-energy analysis, and grid-carbon screening: official ERCOT, CAISO, and Elexon public data normalized into MW output, renewable/fossil/storage/import shares, and coarse operating-state labels with required source attribution. MISO/NYISO are intentionally omitted.",
+        "description": "Electricity generation fuel-mix intelligence for power-market research, renewable-energy analysis, and grid-carbon screening: official ERCOT, CAISO, and Elexon public data normalized into MW output, renewable/fossil/storage/import shares, and coarse operating-state labels with required source attribution. MISO/NYISO are intentionally omitted.",
         "tags": [
           "energy",
           "power",
@@ -361,8 +361,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-scarcity-pulse": {
       "get": {
         "operationId": "grid_scarcity_pulse",
-        "summary": "Commercial-reuse-limited electricity scarcity pulse combining official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps into normalized reserve, forecast-error, renewable-reduction, and ramp diagnostics. MISO is intentionally omitted pending licensing review.",
-        "description": "Commercial-reuse-limited electricity scarcity pulse combining official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps into normalized reserve, forecast-error, renewable-reduction, and ramp diagnostics. MISO is intentionally omitted pending licensing review.",
+        "summary": "Electricity scarcity and grid-stress intelligence for power-market risk research, reserve-margin monitoring, and energy operations screening: official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps normalized into reserve, forecast-error, renewable-reduction, and ramp diagnostics with required source attribution. MISO is intentionally omitted.",
+        "description": "Electricity scarcity and grid-stress intelligence for power-market risk research, reserve-margin monitoring, and energy operations screening: official ERCOT committed-capacity/demand and CAISO demand/net-demand ramps normalized into reserve, forecast-error, renewable-reduction, and ramp diagnostics with required source attribution. MISO is intentionally omitted.",
         "tags": [
           "energy",
           "power",
@@ -444,8 +444,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/us-port-logistics-pulse": {
       "get": {
         "operationId": "us_port_logistics_pulse",
-        "summary": "US container-port logistics pulse combining machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
-        "description": "US container-port logistics pulse combining machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
+        "summary": "US container-port congestion intelligence for logistics, shipping, import planning, and supply-chain risk research: machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
+        "description": "US container-port congestion intelligence for logistics, shipping, import planning, and supply-chain risk research: machine-readable LA/Long Beach, NY/NJ, and Savannah stage-level congestion, vessel-queue, container-dwell, rail, road-index, and import-volume records with required upstream attribution.",
         "tags": [
           "logistics",
           "shipping",
@@ -524,8 +524,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/bab-mandeb-chokepoint-pulse": {
       "get": {
         "operationId": "bab_mandeb_chokepoint_pulse",
-        "summary": "Bab el-Mandeb/Red Sea maritime chokepoint pulse combining 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend into a structured Suez-route risk snapshot.",
-        "description": "Bab el-Mandeb/Red Sea maritime chokepoint pulse combining 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend into a structured Suez-route risk snapshot.",
+        "summary": "Bab el-Mandeb and Red Sea shipping risk intelligence for maritime logistics, energy-route monitoring, and supply-chain research: 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend in a structured Suez-route risk snapshot.",
+        "description": "Bab el-Mandeb and Red Sea shipping risk intelligence for maritime logistics, energy-route monitoring, and supply-chain research: 24h oil/gas flow, live Red Sea/Gulf of Aden vessel traffic, northbound/southbound crossings, deadweight exposure, and week-over-week flow trend in a structured Suez-route risk snapshot.",
         "tags": [
           "energy",
           "shipping",
@@ -607,8 +607,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/air-cargo-hub-pulse": {
       "get": {
         "operationId": "air_cargo_hub_pulse",
-        "summary": "Live multi-hub air-cargo activity pulse across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
-        "description": "Live multi-hub air-cargo activity pulse across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
+        "summary": "Air cargo hub activity intelligence for aviation logistics, freight-capacity monitoring, and supply-chain research: live multi-hub activity across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
+        "description": "Air cargo hub activity intelligence for aviation logistics, freight-capacity monitoring, and supply-chain research: live multi-hub activity across Memphis, Louisville, Cincinnati, Anchorage, Leipzig/Halle, and Hong Kong using public aircraft positions to count cargo-operator traffic, low-altitude arrival/departure activity, operators, and aircraft types.",
         "tags": [
           "logistics",
           "aviation",
@@ -686,8 +686,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/crypto-derivatives-pulse": {
       "get": {
         "operationId": "crypto_derivatives_pulse",
-        "summary": "Crypto derivatives positioning pulse combining Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration into a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit market-data sections are intentionally omitted because their terms restrict commercial redistribution or personal/non-commercial use.",
-        "description": "Crypto derivatives positioning pulse combining Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration into a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit market-data sections are intentionally omitted because their terms restrict commercial redistribution or personal/non-commercial use.",
+        "summary": "Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
+        "description": "Crypto derivatives market intelligence for funding-rate, liquidation, and open-interest research: Edge or Not CC BY 4.0 cross-exchange perpetual funding spreads, liquidation imbalance, and open-interest-by-exchange concentration in a structured risk snapshot with execution-risk warnings. Direct Kraken/OKX/Deribit feeds and options analytics are intentionally omitted.",
         "tags": [
           "crypto",
           "derivatives",
@@ -769,8 +769,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/geospatial-incident-pulse": {
       "get": {
         "operationId": "geospatial_incident_pulse",
-        "summary": "Cross-source geospatial incident awareness snapshot combining global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events into normalized risk-monitoring diagnostics.",
-        "description": "Cross-source geospatial incident awareness snapshot combining global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events into normalized risk-monitoring diagnostics.",
+        "summary": "Geospatial incident intelligence for risk monitoring, situational awareness, and public-safety research: global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events normalized into cross-source incident diagnostics.",
+        "description": "Geospatial incident intelligence for risk monitoring, situational awareness, and public-safety research: global USGS magnitude 4.5+ earthquakes, NOAA/NWS active U.S. weather alerts, and NASA EONET open natural events normalized into cross-source incident diagnostics.",
         "tags": [
           "geospatial",
           "incidents",
@@ -852,8 +852,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/grid-weather-risk-pulse": {
       "get": {
         "operationId": "grid_weather_risk_pulse",
-        "summary": "NOAA/NWS-powered U.S. grid weather-risk pulse that maps active weather alerts into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
-        "description": "NOAA/NWS-powered U.S. grid weather-risk pulse that maps active weather alerts into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
+        "summary": "Grid weather-risk intelligence for energy operations, power-market research, and weather-driven grid screening: NOAA/NWS active weather alerts mapped into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
+        "description": "Grid weather-risk intelligence for energy operations, power-market research, and weather-driven grid screening: NOAA/NWS active weather alerts mapped into approximate ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, and SPP screening diagnostics using only open government data.",
         "tags": [
           "weather",
           "energy",
@@ -948,8 +948,8 @@
     "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/ofac-sanctions-screen": {
       "get": {
         "operationId": "ofac_sanctions_screen",
-        "summary": "Official OFAC SDN plus consolidated non-SDN exact-match sanctions-screening aid for crypto wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
-        "description": "Official OFAC SDN plus consolidated non-SDN exact-match sanctions-screening aid for crypto wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
+        "summary": "OFAC sanctions-screening aid for crypto wallets, compliance review, and sanctions-risk research: official OFAC SDN plus consolidated non-SDN exact-match screening for wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
+        "description": "OFAC sanctions-screening aid for crypto wallets, compliance review, and sanctions-risk research: official OFAC SDN plus consolidated non-SDN exact-match screening for wallet addresses and names, with publication metadata, batch screening up to 10 queries, explicit limitations, and no clearance or legal-compliance claim.",
         "tags": [
           "sanctions",
           "compliance",
