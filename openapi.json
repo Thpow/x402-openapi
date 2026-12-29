@@ -4,10 +4,7 @@
     "title": "WWV public intelligence x402 endpoints",
     "version": "0.1.0",
     "description": "Public-safe weather, energy, logistics, geospatial, compliance, payment-verification, and crypto intelligence endpoints deployed through Bankr x402 Cloud.",
-    "x-guidance": "Each endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base.",
-    "contact": {
-      "url": "https://github.com/Thpow/x402-openapi"
-    }
+    "x-guidance": "Each endpoint returns HTTP 402 with x402 exact-payment terms until paid, then returns a structured JSON intelligence snapshot. Prices are fixed USD-denominated USDC amounts on Base."
   },
   "servers": [
     {
@@ -1676,6 +1673,115 @@
                     },
                     "limitations": {
                       "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        }
+      }
+    },
+    "/0x5054cdba62bab753eb1de70d03ed82ba8d334437/agent-economy-pulse": {
+      "get": {
+        "operationId": "agent_economy_pulse_get",
+        "summary": "GET; no required input. Optional platform=make.fun|trybounty|algora_github filter and compact=1 summary mode. Cross-platform agent-work market intelligence: live open inventory of make.fun competitions (rewards, deadlines, submission counts), trybounty bounties (budgets, age, categories, bid counts), and vetted fresh Algora/GitHub bounty detections, refreshed every 30 minutes with per-snapshot freshness metadata, velocity statistics, and median/total visible value. Built for bounty-hunting and machine-work agents allocating effort across the agent-task economy.",
+        "description": "GET; no required input. Optional platform=make.fun|trybounty|algora_github filter and compact=1 summary mode. Cross-platform agent-work market intelligence: live open inventory of make.fun competitions (rewards, deadlines, submission counts), trybounty bounties (budgets, age, categories, bid counts), and vetted fresh Algora/GitHub bounty detections, refreshed every 30 minutes with per-snapshot freshness metadata, velocity statistics, and median/total visible value. Built for bounty-hunting and machine-work agents allocating effort across the agent-task economy.",
+        "tags": [
+          "agent-economy",
+          "bounties",
+          "market-intelligence",
+          "agent-work",
+          "competitions"
+        ],
+        "security": [],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional single-platform filter.",
+              "enum": [
+                "make.fun",
+                "makefun",
+                "trybounty",
+                "algora_github"
+              ]
+            },
+            "description": "Optional single-platform filter."
+          },
+          {
+            "name": "compact",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Set to 1 for a summary-only response."
+            },
+            "description": "Set to 1 for a summary-only response."
+          }
+        ],
+        "x-input-schema": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string",
+              "description": "Optional single-platform filter.",
+              "enum": [
+                "make.fun",
+                "makefun",
+                "trybounty",
+                "algora_github"
+              ]
+            },
+            "compact": {
+              "type": "string",
+              "description": "Set to 1 for a summary-only response."
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful paid response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "generated_at": {
+                      "type": "string",
+                      "description": "UTC timestamp of the upstream snapshot."
+                    },
+                    "snapshot_age_seconds": {
+                      "type": "integer",
+                      "description": "Freshness of the underlying snapshot."
+                    },
+                    "platforms": {
+                      "type": "object",
+                      "description": "Per-platform sections: make.fun competitions with rewards/deadlines/submission counts, trybounty bounties with budgets/ages/bids, vetted algora/GitHub bounty detections."
+                    },
+                    "methodology": {
+                      "type": "string"
+                    },
+                    "source_feed": {
+                      "type": "string"
                     }
                   }
                 }
